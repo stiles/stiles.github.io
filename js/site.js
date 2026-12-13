@@ -1,8 +1,3 @@
-/*
- * Replaces jQuery, Bootstrap's JS, classie, cbpAnimatedHeader, jquery.easing,
- * jqBootstrapValidation and freelancer.js. Smooth scrolling is CSS now, and
- * form validation is the browser's.
- */
 (function () {
   "use strict";
 
@@ -35,100 +30,46 @@
     window.addEventListener("scroll", syncNav, { passive: true });
   }
 
-  /* Hero headline phrases.
-   *
-   * Cycles indefinitely with no pause control. That's a known, deliberate
-   * deviation from WCAG 2.2.2, which wants a way to stop content that
-   * auto-updates -- not an oversight. It matches moundcli.com, where the same
-   * headline ships the same way.
-   *
-   * Every mitigation that doesn't need a visible control is here. The
-   * transition is a pure cross-fade with no travel, so the criterion's
-   * five-second moving-content clause never applies at all; only the
-   * auto-updating clause does. The whole stack is aria-hidden behind one static
-   * sentence, so assistive tech reads the claim once instead of hearing a word
-   * change under it. prefers-reduced-motion stops it dead. And the cycle
-   * suspends on hover, on focus and whenever the hero leaves the viewport, so
-   * it isn't moving at the edge of vision while someone reads the page below --
-   * which is the distraction the criterion is actually about.
-   *
-   * Progressive enhancement: the markup is a stacked list of all four phrases,
-   * which is what shows with no JS or with reduced motion. */
-  var hats = document.querySelector(".hero-hats");
   var calmer = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var roles = document.querySelector(".roles");
+  if (roles && roles.children.length > 1) {
+    var summary = document.querySelector(".roles-summary");
+    var toggleRoles = document.querySelector(".rotation-toggle");
+    var index = 0;
+    var paused = false;
+    var timer;
 
-  if (hats) {
-    var phrases = hats.querySelectorAll(".hat");
-    var timer = null;
-    var at = 0;
-    var hovering = false;
-    var offscreen = false;
+    function syncHeadline() {
+      clearInterval(timer);
+      summary.classList.toggle("visually-hidden", !calmer.matches);
+      roles.hidden = toggleRoles.hidden = calmer.matches;
+      if (calmer.matches || paused || document.hidden) return;
 
-    var advance = function () {
-      phrases[at].classList.remove("is-current");
-      at = (at + 1) % phrases.length;
-      phrases[at].classList.add("is-current");
-    };
-
-    /* Two independent reasons to hold, so one function owns the timer rather
-     * than each handler starting and stopping it behind the other's back. */
-    var refresh = function () {
-      var run = !hovering && !offscreen;
-      if (run && !timer) timer = window.setInterval(advance, 2400);
-      if (!run && timer) {
-        window.clearInterval(timer);
-        timer = null;
-      }
-    };
-
-    if (phrases.length > 1 && !calmer.matches) {
-      hats.classList.add("is-live");
-      refresh();
-
-      var hero = hats.closest(".hero");
-      var setHover = function (state) {
-        return function () {
-          hovering = state;
-          refresh();
-        };
-      };
-      hero.addEventListener("mouseenter", setHover(true));
-      hero.addEventListener("mouseleave", setHover(false));
-      hero.addEventListener("focusin", setHover(true));
-      hero.addEventListener("focusout", setHover(false));
-
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(function (entries) {
-          offscreen = !entries[0].isIntersecting;
-          refresh();
-        }).observe(hats);
-      }
-
-      calmer.addEventListener("change", function (event) {
-        if (!event.matches) return;
-        hovering = true;
-        refresh();
-        hats.classList.remove("is-live");
-      });
+      timer = setInterval(function () {
+        roles.children[index].classList.remove("current");
+        index = (index + 1) % roles.children.length;
+        roles.children[index].classList.add("current");
+      }, 2600);
     }
+
+    toggleRoles.addEventListener("click", function () {
+      paused = !paused;
+      toggleRoles.setAttribute("aria-label", paused ? "Resume headline" : "Pause headline");
+      toggleRoles.querySelector("path").setAttribute("d", paused
+        ? "M4 2l10 6-10 6z"
+        : "M4 2h3v12H4zm5 0h3v12H9z");
+      syncHeadline();
+    });
+    calmer.addEventListener("change", syncHeadline);
+    document.addEventListener("visibilitychange", syncHeadline);
+    syncHeadline();
   }
 
-  /* Featured video demo.
-   *
-   * Autoplay/loop/muted are set in markup so no-JS still gets the loop --
-   * that's what playsinline is for. The one thing JS must do is stop it for
-   * prefers-reduced-motion, since there's no attribute for that. */
   var featuredVideo = document.querySelector(".featured-video");
-
   if (featuredVideo) {
-    var stopForReducedMotion = function () {
-      featuredVideo.pause();
-      featuredVideo.removeAttribute("autoplay");
-      featuredVideo.currentTime = 0;
-    };
-    if (calmer.matches) stopForReducedMotion();
+    if (!calmer.matches) featuredVideo.play().catch(function () {});
     calmer.addEventListener("change", function (event) {
-      if (event.matches) stopForReducedMotion();
+      if (event.matches) featuredVideo.pause();
     });
   }
 

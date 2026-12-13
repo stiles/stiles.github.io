@@ -2,12 +2,11 @@
   <div class="container">
     <div class="contact-inner">
       <div class="section-head">
-        <span class="section-label">Hello</span>
-        <h2 class="section-title">Let's talk</h2>
-        <p>Interested in data tools, visual storytelling or leading the teams behind them? Get in touch.</p>
+        <h2 class="section-title">Contact</h2>
+        <p>Email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a> or use the form.</p>
       </div>
 
-      <form action="//formspree.io/f/xrgnapew" method="POST" class="contact-form">
+      <form action="https://formspree.io/f/xrgnapew" method="POST" class="contact-form">
         <div class="field">
           <label for="name">Your name</label>
           <input type="text" name="name" id="name" autocomplete="name" required>
@@ -20,7 +19,7 @@
           <label for="message">Your message</label>
           <textarea rows="4" name="message" id="message" required></textarea>
         </div>
-        <input type="hidden" name="_subject" value="New email from your website!">
+        <input type="hidden" name="_subject" value="Message from mattstiles.me">
         <input type="text" name="_gotcha" style="display:none" tabindex="-1" aria-hidden="true">
         <button type="submit" class="btn-submit">
           Send message {% include icon.html name="send" size=17 %}

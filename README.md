@@ -1,103 +1,81 @@
-# mattstiles.me
+# [mattstiles.me](https://mattstiles.me/)
 
-A personal portfolio site for Matt Stiles. 
+My portfolio and [résumé](https://mattstiles.me/resume/). Jekyll renders the
+pages from Liquid templates and YAML. The site uses plain JavaScript and CSS.
 
-[View the live site](https://mattstiles.me/)
+## Run locally
 
-## Stack
+Tested with Ruby 4.0.6, Bundler 4.1.2 and Jekyll 4.4.1. Use a managed Ruby
+or Homebrew Ruby on macOS. From the repository root, run
 
-- Jekyll 4.3 and Liquid
-- Custom CSS and vanilla JavaScript
-- GitHub Pages
-- Formspree for the contact form
-
-The site started from the Freelancer Jekyll theme but no longer uses its
-Bootstrap, jQuery or remote-theme setup.
-
-## Local development
-
-Install the Ruby dependencies, then start Jekyll with live reload:
-
-```bash
+```sh
 bundle install
 bundle exec jekyll serve --livereload
 ```
 
-The site runs at [localhost:4000](http://localhost:4000).
+Open [localhost:4000](http://localhost:4000). Restart Jekyll after editing
+`_config.yml`. Generated files go in `_site/`.
 
-Build the site and check the generated HTML and links:
+To keep gems inside the checkout, run `bundle config set --local path vendor/bundle`
+before installing. Bundler settings in `.bundle/` stay local.
 
-```bash
-bundle exec rake test
+## Edit the site
+
+| Content | File |
+| --- | --- |
+| Homepage section order | `_layouts/home.html` |
+| Rotating headline phrases | `_data/roles.yml` |
+| Introduction and biography | `_includes/header.html`, `_includes/about.html` |
+| Résumé | `resume.html` |
+| Projects and category order | `_data/projects.yml`, `_data/buckets.yml` |
+| Project cards and dialogs | `_includes/portfolio_grid.html`, `_includes/modals.html` |
+| Metadata, colors and social profiles | `_config.yml`, `_includes/head.html` |
+| Formspree contact form | `_includes/contact_static.html` |
+| Styles and interactions | `_layouts/style.css`, `js/site.js` |
+
+The root `style.css` tells Jekyll to render the CSS layout. The site hosts
+Noto Serif for major headings, Geist for body text and Geist Mono for code.
+With reduced motion or JavaScript disabled, the headline shows all the
+phrases as one sentence.
+
+### Add a project
+
+Copy a similar entry in `_data/projects.yml`. Use a unique title and a
+`bucket` key from `_data/buckets.yml`. Set `url` for a live project, `repo`
+for source code or both. Internal projects can omit both links.
+
+For a screenshot, add matching WebP and JPEG files to `img/portfolio/`.
+Use the filename without its extension for `img` and supply `w`, `h` and
+`alt`. Omit those four fields for a text card. Within each category,
+image cards appear first, then text cards, each in YAML order.
+
+### Feature a project
+
+Move `featured: true` to one entry. It appears above the categories.
+Choose one demo format and optionally add a `caption`.
+
+- For video, follow Airspace. Set `video_mp4` and `video_webm` to site paths,
+  `video_poster` to the JPEG basename in `img/portfolio/`, and include
+  `video_alt`, `w` and `h`. The muted loop starts paused with reduced motion.
+- For a command-line demo, supply `terminal_steps` with `cmd` and `out` for
+  each step. Use YAML literal blocks (`|`) to preserve column spacing.
+  `terminal_meta` sets the terminal title.
+
+### Update the portrait
+
+The navigation and About section use `img/profile.webp`. Keep large originals
+in `img/raw/`, which Jekyll skips. To refresh the social preview, open
+`img/raw/share.html` locally and capture the 1200 × 630 viewport at 1× as
+`img/og-image.png`.
+
+## Check and publish
+
+```sh
+bundle exec rake test                 # Build and check local links and assets
+EXTERNAL=1 bundle exec rake test      # Also request external links
+JEKYLL_ENV=production bundle exec jekyll build
 ```
 
-To build without running the checks:
-
-```bash
-bundle exec jekyll build
-```
-
-Jekyll writes generated files to `_site/`. Do not edit that directory.
-
-## Add or update a project
-
-Projects live in `_data/projects.yml`. The comments at the top of that file
-document every supported field.
-
-1. Add or edit a project in `_data/projects.yml`.
-2. Set `bucket` to a key from `_data/buckets.yml`.
-3. Add the relevant links and tag groups.
-4. If the project has an image, add matching `.webp` and `.jpg` files to
-   `img/portfolio/`.
-5. Preview the site and run `bundle exec rake test`.
-
-A typical project looks like this:
-
-```yaml
-- title: Project name
-  bucket: other-people-use
-  blurb: A short description of what the project does.
-  img: project-name
-  w: 900
-  h: 600
-  alt: A concise description of the image
-  url: https://example.com
-  repo: https://github.com/example/project
-  does: [Data extraction, Mapping]
-  domain: Aviation
-  built: [Python, CLI]
-```
-
-The `img` value is the extensionless base name shared by the WebP and JPEG
-files. Omit `img`, `w`, `h` and `alt` for a text-only card.
-
-Projects follow their order in `_data/projects.yml` within each bucket, with
-image cards displayed before text-only cards. Bucket order comes from
-`_data/buckets.yml`. Only one project should have `featured: true`.
-
-## Site structure
-
-```text
-_config.yml              Site metadata, colors and service settings
-_data/
-  buckets.yml            Work section names and order
-  projects.yml           Portfolio content
-_includes/               Reusable HTML partials
-_layouts/
-  home.html              Home page composition
-  style.css              Main CSS source
-img/portfolio/           Project image pairs
-js/site.js               Navigation, dialogs and page animations
-style.css                Jekyll entry point for the main stylesheet
-Rakefile                 Build and HTML checks
-```
-
-`_layouts/home.html` assembles the single-page site from files in `_includes/`.
-Jekyll processes `_layouts/style.css` through the root `style.css` file so the
-stylesheet can use values from `_config.yml`.
-
-## Deployment
-
-Push to `main`. GitHub Pages builds and publishes the site at
-[mattstiles.me](https://mattstiles.me/). Analytics load only in the production
-Jekyll environment.
+Check the homepage, a project dialog and the résumé at phone and desktop
+widths. GitHub Pages publishes from `main` at the domain in `CNAME`.
+Google Analytics loads only in production.

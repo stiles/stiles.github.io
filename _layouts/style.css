@@ -1,11 +1,10 @@
-/*
- * mattstiles.me
- *
- * Written to replace Bootstrap 3, jQuery and the Freelancer remote theme.
- * Colors still come from _config.yml, so a palette change is a one-file edit.
- */
-
-/* ------------------------------------------------------------------ fonts */
+@font-face {
+  font-family: "Noto Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-latin-400.woff2") format("woff2");
+}
 
 @font-face {
   font-family: "Geist";
@@ -36,15 +35,13 @@
   --text-soft: #4a5565;
   --text-faint: #67707e;
   --rule: #e5e7eb;
-  /* Tint for the cycling half of the hero headline. Set to #fff to turn the
-     effect off. */
-  --hat: #cfefdd;
   --rule-strong: #d1d5dc;
   --paper: #ffffff;
   /* Warm off-white rather than grey, following moundcli.com. */
   --paper-soft: #f7f5f0;
   --paper-card: #faf9f5;
 
+  --font-serif: "Noto Serif", serif;
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
@@ -135,19 +132,10 @@ button {
   color: inherit;
 }
 
-/* One visible focus style for everything, since the old theme removed them. */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 3px;
-}
-
-/* The default ring is --primary, which is also the hero's background, so it
-   measured 1.00:1 against the top of the gradient -- an invisible focus
-   indicator on the pause control and both calls to action. White is 5.03:1
-   there at worst. */
-.site-header :focus-visible {
-  outline-color: #fff;
 }
 
 .visually-hidden {
@@ -175,11 +163,9 @@ section {
   scroll-margin-top: var(--nav-h);
 }
 
-/* Varied on purpose. Four identically padded bands was most of why the page
-   read as a template: a dense work index, a roomier about, a tighter contact. */
 #portfolio {
-  padding-top: 56px;
-  padding-bottom: 72px;
+  padding-top: 32px;
+  padding-bottom: 12px;
 }
 
 .about-section {
@@ -187,15 +173,28 @@ section {
   background-color: var(--paper-soft);
 }
 
-/* Carries the credential that left the hero when the subline was rewritten. */
-.about-lead {
-  max-width: 60ch;
-  margin: 0 0 1.75rem;
-  font-size: var(--step-2);
-  font-weight: 550;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
-  color: var(--ink);
+.portrait {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin-bottom: 1.5rem;
+  mix-blend-mode: multiply;
+}
+
+@media (min-width: 768px) {
+  .about-section .container {
+    display: grid;
+    grid-template-columns: 1fr 28%;
+    column-gap: 6%;
+  }
+
+  .portrait {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
 }
 
 .about-columns {
@@ -230,12 +229,12 @@ section {
 
 @media (min-width: 768px) {
   #portfolio {
-    padding-top: 64px;
-    padding-bottom: 96px;
+    padding-top: 44px;
+    padding-bottom: 32px;
   }
 
   .about-section {
-    padding: 112px 0;
+    padding: 72px 0;
   }
 
   .contact-section {
@@ -274,9 +273,9 @@ section {
   transition: font-size 0.25s ease;
 }
 
-/* The avatar lives here now rather than as a 150px medallion in the hero,
-   which is what kept the work grid below the fold. */
 .nav-avatar {
+  object-fit: cover;
+  object-position: top;
   width: 30px;
   height: 30px;
   border: 1.5px solid rgba(255, 255, 255, 0.55);
@@ -285,6 +284,8 @@ section {
 }
 
 .site-nav.is-scrolled .nav-avatar {
+  object-fit: cover;
+  object-position: top;
   width: 26px;
   height: 26px;
 }
@@ -361,170 +362,107 @@ section {
 
 /* ----------------------------------------------------------------- header */
 
-/* Kept deliberately short. On a 800px-tall window the work grid should already
-   be starting, so the page opens on a claim plus evidence rather than a bio. */
 .site-header {
   padding-top: var(--nav-h);
-  color: #fff;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+  background: var(--primary-deep);
+  color: white;
 }
 
 .site-header .container {
-  padding-top: 60px;
-  padding-bottom: 64px;
+  padding-block: clamp(2.25rem, 5vw, 4.5rem);
 }
 
-.hero {
-  max-width: 760px;
-}
-
-.hero-title {
-  margin: 0 0 16px;
-  font-size: clamp(2rem, 4.6vw, 3.15rem);
-  font-weight: 700;
+.site-header h1,
+.section-title,
+.resume-header h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
   letter-spacing: -0.03em;
-  color: #fff;
+  text-wrap: balance;
 }
 
-.hero-lead,
-.hero-hats {
-  display: block;
+.site-header h1 {
+  max-width: 35ch;
+  margin-bottom: 0.35em;
+  color: inherit;
+  font-size: clamp(1.5rem, 8vw, 4.5rem);
+  line-height: 1.18;
 }
 
-/* Without JS, or with reduced motion, this stays a plain stacked list -- the
-   same four phrases, just all at once. */
-.hero-hats .hat {
-  display: block;
+.roles-summary {
+  color: #cfefdd;
 }
 
-/* The changing half is tinted so the swap reads as deliberate rather than as a
-   glitch. Only ever used at headline size, where AA wants 3:1; this is 4.08:1
-   against the lighter end of the gradient. */
-.hero-hats {
-  color: var(--hat);
-}
-
-/* Live: every phrase shares one grid cell, so the block is as tall as the
-   tallest phrase and nothing shifts as they swap. A pure cross-fade, with no
-   travel -- see the note in site.js about why that matters. */
-.hero-hats.is-live {
+.roles:not([hidden]) {
   display: grid;
+  color: #cfefdd;
 }
 
-.hero-hats.is-live .hat {
+/* Reserve space for the longest phrase so the page stays still. */
+.roles span {
   grid-area: 1 / 1;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 240ms ease;
 }
 
-.hero-hats.is-live .hat.is-current {
+.roles .current {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-hats.is-live {
-    display: block;
-  }
-
-  .hero-hats.is-live .hat {
-    opacity: 1;
-    transition: none;
-  }
-}
-
-.hero-sub {
-  max-width: 54ch;
-  margin: 0 0 30px;
-  font-size: var(--step-2);
-  line-height: 1.5;
-  color: #fff;
-}
-
-.hero-actions {
+.intro {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn {
-  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 12px 26px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  border: 2px solid transparent;
-  border-radius: 6px;
+  gap: 1rem;
+}
+
+.rotation-toggle {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  color: white;
+  background: transparent;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.btn-solid {
-  color: var(--primary-deep);
-  background-color: #fff;
+.rotation-toggle svg {
+  display: block;
+  margin: auto;
 }
 
-.btn-solid:hover {
-  color: #fff;
-  background-color: var(--ink);
+.rotation-toggle:hover {
+  background: #ffffff20;
 }
 
-.btn-ghost {
-  color: #fff;
-  background: none;
-  border-color: rgba(255, 255, 255, 0.8);
+.rotation-toggle:focus-visible {
+  outline-color: white;
 }
 
-.btn-ghost:hover {
-  background-color: rgba(255, 255, 255, 0.15);
-  border-color: #fff;
+.site-header p {
+  max-width: 64ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
-
-@media (min-width: 768px) {
-  .site-header .container {
-    padding-top: 76px;
-    padding-bottom: 84px;
-  }
-}
-
-/* --------------------------------------------------------- section titles */
 
 .section-head {
-  margin-bottom: 40px;
-}
-
-.section-label {
-  display: block;
-  margin-bottom: 8px;
-  font-size: var(--step--1);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--primary);
+  margin-bottom: 1.5rem;
 }
 
 .section-title {
   margin: 0;
-  font-size: var(--step-4);
-  letter-spacing: -0.025em;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
 }
 
 .section-head p {
-  max-width: 48ch;
   margin: 12px 0 0;
-  color: var(--text-soft);
 }
 
 /* -------------------------------------------------------------- work grid */
 
-/* Sits between the section title and the card titles, and needs to read that
-   way against a dense field of thumbnails. It was set to the same size and
-   weight as the card titles it introduces, which flattened h2/h3/h4 into two
-   visible levels. The rule is ink rather than grey for the same reason: at this
-   density a hairline is the group boundary, so it has to be legible as one. */
 .bucket-title {
   margin: 0 0 22px;
   padding-bottom: 14px;
@@ -637,8 +575,7 @@ section {
 }
 
 .work-tools {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--text-faint);
 }
 
@@ -689,10 +626,6 @@ section {
   flex-direction: column;
   gap: 30px;
   margin-bottom: 56px;
-  padding: 32px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background-color: var(--paper-card);
 }
 
 /* Flex and grid children default to min-width:auto, which lets the wide
@@ -707,23 +640,13 @@ section {
   min-width: 0;
 }
 
-.featured-eyebrow {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
 .featured-title {
   margin: 0 0 14px;
   font-size: var(--step-3);
   font-weight: 700;
 }
 
-.featured p {
+.featured-text > p:not([class]) {
   font-size: var(--step-0);
   line-height: 1.65;
   color: var(--text-soft);
@@ -743,7 +666,7 @@ section {
   border-radius: 5px;
 }
 
-@media (min-width: 1120px) {
+@media (min-width: 900px) {
   .featured {
     flex-direction: row;
     align-items: center;
@@ -760,38 +683,17 @@ section {
   }
 }
 
-/* Mound is a CLI, so real output is the most honest thing to show. The table
-   is wider than a phone, hence the scroll. */
 .terminal-block {
   width: fit-content;
   max-width: 100%;
 }
 
-/* Same chrome as .terminal-block, around a looping screen recording instead
-   of a typed transcript. */
-.video-block {
-  width: 100%;
-  max-width: 100%;
-}
-
-.video-block .term-bar {
-  border-radius: var(--radius) var(--radius) 0 0;
-}
-
 .featured-video {
   display: block;
   width: 100%;
-  max-width: 100%;
   height: auto;
-  background-color: var(--ink-deep);
-}
-
-.video-block .term-bar + .featured-video {
-  border-radius: 0 0 var(--radius) var(--radius);
-}
-
-.video-block:has(> .featured-video:only-child) .featured-video {
   border-radius: var(--radius);
+  background-color: var(--ink-deep);
 }
 
 .term-bar {
@@ -953,7 +855,7 @@ section {
   }
 }
 
-.terminal-caption {
+.demo-caption {
   margin: 14px 0 0;
   font-size: 0.84375rem;
   line-height: 1.6;
@@ -984,38 +886,10 @@ section {
   border-bottom-color: var(--primary);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 4px;
-  padding: 0;
-  list-style: none;
-}
-
-.tag {
-  padding: 5px 13px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink);
-  background-color: var(--paper);
-  border: 1px solid var(--rule-strong);
-  border-radius: 20px;
-}
-
-/* The subject sits on a different axis from what a project does, so it gets a
-   tint rather than another identical pill. */
-.tag-domain {
-  color: var(--primary-deep);
-  background-color: #eef5f1;
-  border-color: #b6d5c5;
-}
-
 .built {
   margin: 12px 0 18px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-faint);
+  font-size: 0.9375rem;
+  color: var(--text-soft);
 }
 
 .badge {
@@ -1032,8 +906,6 @@ section {
 
 /* ----------------------------------------------------------------- dialog */
 
-/* Native <dialog> gives focus trapping, Esc-to-close and a backdrop for free,
-   which is why this replaced the Bootstrap modal rather than reimplementing it. */
 .project-dialog {
   width: min(1000px, calc(100vw - 32px));
   max-height: calc(100vh - 48px);
@@ -1179,8 +1051,6 @@ section {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
-/* Native constraint validation replaced jqBootstrapValidation. :user-invalid
-   only fires after interaction, so empty fields aren't red on arrival. */
 .field input:user-invalid,
 .field textarea:user-invalid {
   border-color: #b4443c;
@@ -1195,8 +1065,6 @@ section {
   padding: 15px 30px;
   font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: #fff;
   background-color: var(--ink);
   border: 0;
@@ -1306,17 +1174,6 @@ section {
   border-bottom: 1px solid var(--rule-strong);
 }
 
-.resume-label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  font-weight: 650;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-
 .resume-header h1 {
   margin-bottom: 0.3rem;
   font-size: clamp(2.5rem, 7vw, 4rem);
@@ -1350,12 +1207,6 @@ section {
 .resume-details h2 {
   margin-bottom: 1.25rem;
   font-size: var(--step-2);
-}
-
-.resume-summary {
-  margin: 0;
-  font-size: var(--step-1);
-  line-height: 1.75;
 }
 
 .resume-role {

@@ -2,7 +2,7 @@
 #
 # Fields:
 #   title       required
-#   blurb       required, one sentence
+#   blurb       required, short description
 #   bucket      required, must match a key in buckets.yml
 #   img         optional, extensionless base name in img/portfolio/.
 #               Cards without one render text-only.
@@ -14,40 +14,31 @@
 #   writeup     optional, a post explaining how it works
 #   note        optional, short status line shown on the card
 #   featured    optional, true for the one lede card
-#   terminal    optional, replaces the image with a code block (featured only)
-#   caption     optional, explains the terminal block
+#   video_mp4, video_webm, video_poster, video_alt, w, h   featured video
+#   terminal_steps   list of cmd and out pairs for a featured CLI demo
+#   terminal_meta    optional title for the terminal
+#   caption          optional text below the demo
 #
-# Three tag axes, kept separate because they answer different questions. Cards
-# show the first two; the stack only appears in the modal, where there's room.
-#
-#   does        required, what it produces. One or two of:
-#                 Data extraction, Mapping, Data viz, Analysis, Reference
-#               Deliberately no "automation" or "interactive" term -- the bucket
-#               heading above the card already says that.
-#   domain      optional, the subject. Aviation, Baseball and Los Angeles are
-#               real clusters; the rest are one-offs that still tell a reader
-#               what they're looking at. Omit for general-purpose tools.
-#   built       required, the stack. Verified against each repo's manifest
-#               rather than assumed, so keep it that way when editing.
+#   does        card labels such as Mapping or Analysis
+#   domain      optional subject, such as Aviation
+#   built       languages and tools shown in the dialog or featured project
 
 # ---------------------------------------------------------------- featured
 - title: Airspace
   featured: true
   bucket: other-people-use
   blurb: >-
-    Tracks live aircraft near a specified location on a radar-style map, identifying police,
-    fire and news helicopters and tagging the ones circling, hovering or flying low.
+    Airspace shows what’s flying overhead. It identifies police, fire and news
+    helicopters and flags aircraft that circle, hover or fly low.
   caption: >-
-    Replay of an overnight recording over West LA, sped up: an LAPD helicopter
-    works down the coast from Santa Monica and swings into a turn over Marina
-    del Rey while jets come and go at LAX.
-  terminal_meta: "Airspace"
+    Two helicopters turn over Los Angeles as planes fly in and out of LAX.
+    This replay is sped up.
   video_mp4: /img/portfolio/video/airspace-loop.mp4
   video_webm: /img/portfolio/video/airspace-loop.webm
   video_poster: airspace-poster
   video_alt: >-
-    A radar-style dark map centered on a West Los Angeles home point, showing
-    aircraft as green trails and a helicopter circling in amber
+    Orange trails mark two helicopters near Hollywood and Koreatown.
+    Green trails show planes crossing the Westside and approaching LAX.
   w: 1280
   h: 790
   repo: https://github.com/stiles/airspace
@@ -59,8 +50,7 @@
 - title: CNN visuals and data stories
   bucket: cnn
   blurb: >-
-    A running collection of my data-driven stories, graphics and news
-    applications at CNN.
+    My latest stories, graphics and news apps at CNN.
   img: cnn-work
   w: 1024
   h: 576
@@ -72,9 +62,8 @@
 - title: Bot Index
   bucket: cnn
   blurb: >-
-    I conceived and built a searchable internal catalog connecting 100 newsroom
-    data pipelines with 120 live charts and 37 trackers. Its inventory updates
-    automatically each day.
+    I built this catalog so CNN reporters can search 120 live charts and 37
+    trackers and see which of our 100 data pipelines supply them.
   img: bot-index
   w: 1024
   h: 650
@@ -86,9 +75,9 @@
 - title: CNN Visuals Cronbot
   bucket: cnn
   blurb: >-
-    I own a collection of around 100 automated scripts that fetch and process
-    data for CNN Visuals. They run on schedules in GitHub Actions, publish
-    processed data to S3 and send status notifications to Slack.
+    I maintain about 100 scripts that collect and process data for CNN Visuals.
+    GitHub Actions runs them on a schedule, saves the results to S3 and sends
+    updates to Slack.
   img: cnn-cronbot
   w: 1024
   h: 576
@@ -103,9 +92,8 @@
   bucket: other-people-use
   install: pip install ezesri
   blurb: >-
-    Pulls data and metadata out of Esri REST endpoints — the format most government
-    GIS portals publish in — and writes it to GeoJSON, Shapefile, GeoPackage or
-    GeoParquet.
+    Downloads data and metadata from Esri REST endpoints. Save the results as
+    GeoJSON, Shapefile, GeoPackage or GeoParquet.
   img: ezesri
   w: 900
   h: 600
@@ -121,8 +109,8 @@
   bucket: other-people-use
   install: pip install streetview-dl
   blurb: >-
-    Finds and downloads full-resolution Google Street View panoramas from a URL or
-    a pair of coordinates, including historical captures of the same spot.
+    Downloads full-resolution Google Street View panoramas from a URL or
+    coordinates, including older views of the same spot.
   img: streetview-dl
   w: 900
   h: 600
@@ -136,8 +124,8 @@
   bucket: other-people-use
   install: pip install chorokit
   blurb: >-
-    Makes a clean choropleth in a few lines, with defaults for projection, layout
-    and legend chosen so the map is publishable on the first render.
+    Makes choropleth maps in Python and picks a projection, layout and legend
+    for each map.
   img: chorokit
   w: 900
   h: 600
@@ -150,8 +138,8 @@
   bucket: other-people-use
   install: pip install pyfr24
   blurb: >-
-    A Python client and command-line tool for the Flightradar24 API. Start with a
-    flight number, end with a plotted track and a table you can analyze.
+    Look up a flight number, plot its route and download the track with the
+    Flightradar24 API.
   img: pyfr24
   w: 900
   h: 600
@@ -167,8 +155,8 @@
   bucket: other-people-use
   install: pip install flight-tracer
   blurb: >-
-    Fetches, stores and maps aircraft positions from ADS-B Exchange, built for
-    following one tail number over weeks rather than watching a single flight.
+    Collects aircraft positions from ADS-B Exchange so you can map weeks of
+    flights for a single tail number.
   img: flight-tracer
   w: 900
   h: 600
@@ -182,8 +170,8 @@
   bucket: other-people-use
   install: pip install hangarbay
   blurb: >-
-    A reproducible workflow for the FAA aircraft registry: download the raw files,
-    normalize them into typed tables and find out who owns a tail number.
+    Downloads the FAA aircraft registry and turns the raw files into tables you
+    can search by tail number.
   img: hangarbay
   w: 900
   h: 600
@@ -197,8 +185,8 @@
   bucket: other-people-use
   install: pip install mound
   blurb: >-
-    Turns a player's name into MLB pitch-level tables and charts, from the
-    command line or a few lines of Python. No IDs needed.
+    Look up a player by name and chart individual MLB pitches in Python or at
+    the command line.
   img: mound
   w: 900
   h: 600
@@ -228,8 +216,8 @@
 - title: Locations
   bucket: other-people-use
   blurb: >-
-    Scrapers that gather store and restaurant locations for major US chains, so you
-    can map a company's footprint without asking the company for its data.
+    Collects addresses for major U.S. retail and restaurant chains so you can
+    map their locations.
   img: locations2
   w: 900
   h: 600
@@ -242,8 +230,8 @@
 - title: notebooks
   bucket: other-people-use
   blurb: >-
-    Hundreds of worked Jupyter notebooks for analysis, charts and maps in Python.
-    This is the reference I actually send people who ask how to start.
+    When people ask me how to get started with Python, I send them these Jupyter
+    notebooks. There are hundreds of examples of data analysis, charts and maps.
   img: notebooks
   w: 900
   h: 600
@@ -256,9 +244,8 @@
 - title: DodgersData.bot
   bucket: runs-itself
   blurb: >-
-    An automated pipeline that tracks Dodgers standings and game-by-game
-    performance against every season back to 1958, and publishes the whole thing
-    to a live dashboard each morning.
+    Every morning, this dashboard compares the Dodgers’ record, game by game,
+    with every season since 1958.
   img: dodgersdata
   w: 900
   h: 600
@@ -272,8 +259,8 @@
 - title: Trump Truth Social archive
   bucket: runs-itself
   blurb: >-
-    An auto-updating archive of President Trump's Truth Social posts, built when
-    there was no reliable public record of them.
+    An archive of President Trump’s Truth Social posts that updates as he
+    publishes.
   note: Now maintained by CNN
   img: trump-truth-social-archive
   w: 900
@@ -287,8 +274,8 @@
 - title: LAPD choppers
   bucket: runs-itself
   blurb: >-
-    Tracks LAPD helicopter flights and maps how often they fly over each
-    division, reporting district and neighborhood.
+    Maps how often LAPD helicopters fly over each neighborhood, police division
+    and reporting district.
   img: lapd-choppers
   w: 900
   h: 600
@@ -301,9 +288,8 @@
 - title: North Korea trackers
   bucket: runs-itself
   blurb: >-
-    One pipeline archives hundreds of North Korean provocations, from missile
-    launches to nuclear tests; the other scrapes state media headlines as they
-    publish.
+    One tracker records North Korean missile launches and nuclear tests. The
+    other collects headlines from state media.
   img: north-korea
   w: 900
   h: 600
@@ -317,8 +303,8 @@
 - title: chartfeed
   bucket: runs-itself
   blurb: >-
-    A responsive gallery of your Datawrapper charts that rebuilds itself every day
-    through GitHub Actions.
+    Builds a gallery of Datawrapper charts and updates it daily with GitHub
+    Actions.
   img: chartfeed
   w: 900
   h: 600
@@ -330,9 +316,8 @@
 - title: survivoR2py
   bucket: runs-itself
   blurb: >-
-    Converts an R-only archive of every Survivor castaway, challenge and vote
-    into CSV and JSON on a daily schedule, so the show's full record is usable
-    without knowing R.
+    Converts Survivor data from R to CSV and JSON every day, including
+    castaways, challenges and votes.
   img: survivor2py
   w: 900
   h: 600
@@ -360,8 +345,8 @@
 - title: Onion History
   bucket: click-on
   blurb: >-
-    An automated archive of more than 35,000 headlines from The Onion,
-    including "Supreme Court Votes 5-4 To Take Child Bride."
+    More than 35,000 headlines from The Onion, including “Supreme Court Votes
+    5-4 To Take Child Bride.”
   img: onion-history
   w: 1024
   h: 576
@@ -373,14 +358,12 @@
 - title: Feels Like LA
   bucket: click-on
   blurb: >-
-    Hourly "feels like" temperatures for every neighborhood in Los Angeles,
-    updated automatically.
+    Hourly “feels like” temperatures for every Los Angeles neighborhood.
   img: feelslike.la
   w: 1024
   h: 576
   alt: 
   url: https://feelslike.la/
-  note: 
   does: [Data viz, weather]
   domain: Los Angeles
   built: [Python, TypeScript, Mapbox GL]
@@ -388,8 +371,8 @@
 - title: Jacaranda Map
   bucket: click-on
   blurb: >-
-    Maps LA's jacarandas, drawn from more than 1.6 million street trees I
-    gathered from dozens of agencies in 40-plus Los Angeles-area cities.
+    Find jacarandas among 1.6 million street trees I mapped using records from
+    more than 40 cities in the Los Angeles area.
   img: jacarandamap
   w: 900
   h: 600
@@ -403,8 +386,8 @@
 - title: Birthday Rank
   bucket: click-on
   blurb: >-
-    Ranks every day of the year by how many Americans are born on it. September
-    is crowded; Christmas and New Year's are nearly empty.
+    See how common your birthday is in the U.S. September dates rank near the
+    top. Christmas and New Year’s Day rank near the bottom.
   img: birthdayrank
   w: 900
   h: 600
@@ -418,8 +401,8 @@
 - title: LA Speed Cameras
   bucket: click-on
   blurb: >-
-    Maps all 246 of LA's new automated speed cameras, searchable by
-    neighborhood, street or commute ahead of their Oct. 26 activation.
+    Find the 246 speed cameras in Los Angeles by neighborhood, street or
+    commute.
   img: laspeedcameras
   w: 1024
   h: 630
@@ -431,8 +414,8 @@
 - title: Whats My LA
   bucket: click-on
   blurb: >-
-    Type an address and see which Los Angeles you actually live in — neighborhood,
-    council district, school zone and the rest of the overlapping boundaries.
+    Enter an address to find your Los Angeles neighborhood, council district,
+    school zone and other local boundaries.
   img: whatsmyla
   w: 900
   h: 600

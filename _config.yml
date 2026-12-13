@@ -1,24 +1,8 @@
-# Site settings
 title: Matt Stiles
-# Suffixed to the site title for the browser tab, search results and share
-# cards. Keeps "data journalist" because people search that phrase, even though
-# the on-page copy has moved past it.
-tagline: "Data tools, visual stories and technical leadership"
-domain: mattstiles.me
-home: "I'm a journalist who"
-# Cycled in the hero. Each phrase completes the lead above and stays close in
-# length to limit movement as the text changes.
-hats:
-  - builds data tools
-  - leads technical teams
-  - creates visual stories
-  - automates workflows
-email: mattstiles@gmail.com
+tagline: Data journalist and CNN editor
 url: https://mattstiles.me
-description: "Matt Stiles is a senior data and graphics editor at CNN who builds data tools, leads technical teams and develops visual stories."
-skills: >-
-  I’m a senior data and graphics editor at CNN in Los Angeles. My work combines reporting, Python development, visual storytelling and newsroom automation. I help turn difficult data into clear stories.
-meta_author: Matt Stiles
+description: Matt Stiles is a data journalist in Los Angeles and a senior data and graphics editor at CNN. His work includes interactive maps and open-source tools for reporters.
+email: mattstiles@gmail.com
 
 # Google webmaster tools
 google_verify: cKq7dy00rrrT_PAxdG1FF66HoKkunuriNarzSJ8XubQ
@@ -26,30 +10,9 @@ google_verify: cKq7dy00rrrT_PAxdG1FF66HoKkunuriNarzSJ8XubQ
 # GA4 measurement ID. Only loads in production; see _includes/analytics.html
 google_analytics: G-D2KXLG5G0H
 
-# https://ssl.bing.com/webmaster/configure/verify/ownership Option 2 content= goes here
-bing_verify:
-
-# Contact form:
-# - static : pass through formspree.io to validate email sending
-# - disqus : replace contact form by disqus thread
-# - comment the line below if you want to stick with the default PHP contact form
-contact: static
-
-# If you use disqus you need disqus shortname
-# https://help.disqus.com/customer/portal/articles/466208
-disqus_shortname: myshortname
-
-# Color settings (hex codes, no leading hash). These feed the CSS custom
-# properties in _layouts/style.css, so a palette change is a one-file edit.
 color:
-  # Signal green sampled from the chart dots in Mound's own plots, so the site
-  # and the graphics palette share a hue. Ink and greys follow moundcli.com.
-  # Nudged a shade darker than Mound's #3D8162 so it clears AA on the warm
-  # paper surfaces too, not just on white.
   primary: 3A7B5E
   primary-deep: 2E6149
-  # For dark surfaces only, where the primary green falls to 3.80:1 and fails AA
-  # at terminal type sizes. This is moundcli's own dark pairing: 10.73:1.
   primary-bright: 7FD3A8
   secondary: 101828
   secondary-dark: 0A0F1C
@@ -59,24 +22,15 @@ footer:
   copyright: Matt Stiles
   location: Los Angeles
 
-# Social networks usernames (many more available: google-plus, flickr, dribbble, pinterest, instagram, tumblr, linkedin, etc.)
 social:
   - title: github
-    url: http://github.com/stiles
+    url: https://github.com/stiles
   - title: twitter
-    url: http://twitter.com/stiles
+    url: https://twitter.com/stiles
   - title: tiktok
     url: https://www.tiktok.com/@mattystiles
   - title: linkedin
     url: https://www.linkedin.com/in/matthustiles
-
-# Postal address (add as many lines as necessary)
-address:
-  - line: mattstiles@gmail.com
-  - line: Los Angeles, CA
-
-# Credits content
-credits: ''
 
 # Build settings
 markdown: kramdown
@@ -90,9 +44,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - LICENCE
-  - freelancer-theme-jekyll.gemspec
   - img/raw
-  - mail
+  - img/profile-new.png
+  - img/profile.png
   - private
   - vendor
   - .bundle
