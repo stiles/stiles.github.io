@@ -8,6 +8,7 @@
 #               Cards without one render text-only.
 #   w, h        required when img is set, so the markup can reserve space
 #   alt         required when img is set
+#   crop        optional, "left" keeps the left edge of a wide screenshot
 #   install     optional, shown as a mono install line
 #   url         optional, the live thing
 #   repo        optional, GitHub
@@ -52,6 +53,7 @@
   blurb: >-
     My latest stories, graphics and news apps at CNN.
   img: cnn-work
+  crop: left
   w: 1024
   h: 576
   alt: Matt Stiles's CNN profile page showing a list of recent visual stories
@@ -79,6 +81,7 @@
     GitHub Actions runs them on a schedule, saves the results to S3 and sends
     updates to Slack.
   img: cnn-cronbot
+  crop: left
   w: 1024
   h: 576
   alt: CNN Visuals Cronbot repository README describing its automated data pipelines
@@ -160,7 +163,7 @@
   img: flight-tracer
   w: 900
   h: 600
-  alt: Map tracing five United Airlines flight paths across the United States
+  alt: GeoJSON output from flight-tracer, listing the time, altitude, speed and coordinates for one point on United flight 333
   repo: https://github.com/stiles/flight-tracer
   does: [Data extraction, Mapping]
   domain: Aviation
@@ -279,7 +282,7 @@
   img: lapd-choppers
   w: 900
   h: 600
-  alt: An LAPD helicopter over the Los Angeles skyline
+  alt: Satellite map of Los Angeles with an orange line tracing a helicopter's path from downtown to the coast and over the San Fernando Valley
   repo: https://github.com/stiles/lapd-choppers
   does: [Mapping, Analysis]
   domain: Los Angeles
@@ -362,9 +365,9 @@
   img: feelslike.la
   w: 1024
   h: 576
-  alt: 
+  alt: The Feels Like LA site, with a 105-degree reading for Del Rey beside a heat map of the Los Angeles area
   url: https://feelslike.la/
-  does: [Data viz, weather]
+  does: [Data viz, Weather]
   domain: Los Angeles
   built: [Python, TypeScript, Mapbox GL]
 
@@ -404,6 +407,7 @@
     Find the 246 speed cameras in Los Angeles by neighborhood, street or
     commute.
   img: laspeedcameras
+  crop: left
   w: 1024
   h: 630
   alt: LA Speed Cameras site showing a map of camera locations across Los Angeles

@@ -46,7 +46,8 @@ for source code or both. Internal projects can omit both links.
 
 For a screenshot, add matching WebP and JPEG files to `img/portfolio/`.
 Use the filename without its extension for `img` and supply `w`, `h` and
-`alt`. Omit those four fields for a text card. Within each category,
+`alt`. Add `crop: left` if a wide screenshot loses text at its left edge.
+Omit those fields for a text card. Within each category,
 image cards appear first, then text cards, each in YAML order.
 
 ### Feature a project

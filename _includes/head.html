@@ -11,7 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{ page_description | escape }}">
   <meta name="author" content="{{ site.title | escape }}">
-  <meta name="theme-color" content="#{{ site.color.primary-deep }}">
+  <meta name="theme-color" content="#{{ site.color.secondary }}">
   {% if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
 
   <link rel="canonical" href="{{ page.url | absolute_url }}">
@@ -37,9 +37,7 @@
   <meta name="twitter:image:alt" content="Matt Stiles, data journalist and CNN editor in Los Angeles">
   <meta name="twitter:image" content="{{ site.url }}/img/og-image.png">
 
-  {% unless page.sitemap == false %}
   <link rel="preload" href="{{ '/fonts/noto-serif-latin-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  {% endunless %}
   <link rel="preload" href="{{ '/fonts/geist-latin-var.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
   <link rel="shortcut icon" type="image/png" href="{{ '/img/favicon.png' | relative_url }}">

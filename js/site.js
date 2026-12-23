@@ -19,7 +19,7 @@
     });
   }
 
-  /* Shrink the brand once the page has scrolled past the header top */
+  /* Lift the nav off the page once it has scrolled past the header top */
   var nav = document.querySelector(".site-nav");
 
   if (nav) {

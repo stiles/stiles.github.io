@@ -12,12 +12,13 @@
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links">
       <span class="visually-hidden">Menu</span>
       {% include icon.html name="menu" size=22 %}
+      {% include icon.html name="close" size=22 %}
     </button>
 
     <ul class="nav-links" id="nav-links">
       <li><a href="{{ home_prefix }}#portfolio">Projects</a></li>
       <li><a href="{{ home_prefix }}#about">About</a></li>
-      <li><a href="{{ '/resume/' | relative_url }}">Résumé</a></li>
+      <li><a href="{{ '/resume/' | relative_url }}"{% if page.url == '/resume/' %} aria-current="page"{% endif %}>Résumé</a></li>
       <li><a href="{{ home_prefix }}#contact">Contact</a></li>
     </ul>
   </div>
