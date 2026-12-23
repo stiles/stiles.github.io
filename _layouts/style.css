@@ -49,11 +49,12 @@
   --step-0: 1rem;
   --step-1: 1.125rem;
   --step-2: 1.375rem;
-  --step-3: 1.75rem;
+  /* Eases down on phones so subheads stay below the serif section titles. */
+  --step-3: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
   --step-4: 2.25rem;
   --step-5: 3rem;
 
-  --gap: 1.25rem;
+  --gap: 1.5rem;
   --radius: 8px;
   --radius-lg: 12px;
   --measure: 68ch;
@@ -75,6 +76,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--step-0);
@@ -83,6 +87,11 @@ body {
   background-color: var(--paper);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Keeps the footer at the bottom of short pages such as the 404. */
+main {
+  flex: 1 0 auto;
 }
 
 h1,
@@ -106,7 +115,7 @@ p {
 a {
   color: var(--primary);
   text-decoration-thickness: 1px;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
 }
 
 img,
@@ -169,7 +178,7 @@ section {
 }
 
 .about-section {
-  padding: 88px 0;
+  padding: 64px 0;
   background-color: var(--paper-soft);
 }
 
@@ -178,6 +187,8 @@ section {
   width: 150px;
   height: auto;
   margin-bottom: 1.5rem;
+  /* The scan's white is 254, which multiply would leave as a faint box. */
+  filter: brightness(1.01);
   mix-blend-mode: multiply;
 }
 
@@ -211,20 +222,30 @@ section {
   color: var(--text-soft);
 }
 
-.about-columns a {
+/* Links in running text. */
+.about-columns a,
+.section-head a,
+.page-content p a {
   font-weight: 550;
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
-.about-columns a:hover {
+.about-columns a,
+.section-head a,
+.page-content a {
+  transition: color 0.2s ease;
+}
+
+.about-columns a:hover,
+.section-head a:hover,
+.page-content a:hover {
   color: var(--primary-deep);
 }
 
+/* Shares the About background, so the two sections share one gap as well. */
 .contact-section {
-  padding: 72px 0;
-  background-color: var(--paper);
+  padding: 16px 0 64px;
+  background-color: var(--paper-soft);
+  scroll-margin-top: calc(var(--nav-h) + 32px);
 }
 
 @media (min-width: 768px) {
@@ -234,11 +255,11 @@ section {
   }
 
   .about-section {
-    padding: 72px 0;
+    padding: 80px 0;
   }
 
   .contact-section {
-    padding: 88px 0;
+    padding: 24px 0 88px;
   }
 }
 
@@ -251,7 +272,7 @@ section {
   right: 0;
   z-index: 100;
   background-color: var(--ink);
-  transition: padding 0.25s ease;
+  transition: box-shadow 0.25s ease;
 }
 
 .site-nav .container {
@@ -270,7 +291,6 @@ section {
   letter-spacing: -0.01em;
   color: #fff;
   text-decoration: none;
-  transition: font-size 0.25s ease;
 }
 
 .nav-avatar {
@@ -280,22 +300,10 @@ section {
   height: 30px;
   border: 1.5px solid rgba(255, 255, 255, 0.55);
   border-radius: 50%;
-  transition: width 0.25s ease, height 0.25s ease;
-}
-
-.site-nav.is-scrolled .nav-avatar {
-  object-fit: cover;
-  object-position: top;
-  width: 26px;
-  height: 26px;
 }
 
 .site-nav.is-scrolled {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 24px rgba(10, 15, 28, 0.35);
-}
-
-.site-nav.is-scrolled .nav-brand {
-  font-size: var(--step-0);
+  box-shadow: 0 4px 16px rgba(10, 15, 28, 0.18);
 }
 
 .nav-toggle {
@@ -303,10 +311,15 @@ section {
   align-items: center;
   padding: 8px;
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 6px;
+  border-radius: var(--radius);
   color: #fff;
   background: none;
   cursor: pointer;
+}
+
+.nav-toggle[aria-expanded="false"] .icon + .icon,
+.nav-toggle[aria-expanded="true"] .icon:first-of-type {
+  display: none;
 }
 
 .nav-links {
@@ -322,11 +335,25 @@ section {
   font-weight: 550;
   color: rgba(255, 255, 255, 0.82);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .nav-links a:hover,
-.nav-links a:focus-visible {
+.nav-links a:focus-visible,
+.nav-links a[aria-current] {
   color: #fff;
+}
+
+.nav-links a[aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--primary-bright);
+  text-underline-offset: 7px;
+}
+
+/* The default green ring disappears against the dark bars. */
+.site-nav :focus-visible,
+.site-footer :focus-visible {
+  outline-color: #fff;
 }
 
 @media (min-width: 768px) {
@@ -374,7 +401,7 @@ section {
 
 .site-header h1,
 .section-title,
-.resume-header h1 {
+.page-content h1 {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.03em;
@@ -383,7 +410,7 @@ section {
 
 .site-header h1 {
   max-width: 35ch;
-  margin-bottom: 0.35em;
+  margin-bottom: max(0.35em, 1rem);
   color: inherit;
   font-size: clamp(1.5rem, 8vw, 4.5rem);
   line-height: 1.18;
@@ -425,6 +452,7 @@ section {
   color: white;
   background: transparent;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .rotation-toggle svg {
@@ -454,11 +482,12 @@ section {
 
 .section-title {
   margin: 0;
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.5rem, 1rem + 2.7vw, 2.75rem);
 }
 
 .section-head p {
   margin: 12px 0 0;
+  color: var(--text-soft);
 }
 
 /* -------------------------------------------------------------- work grid */
@@ -475,7 +504,7 @@ section {
 .work-row {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem 2%;
+  gap: 2rem var(--gap);
   margin-bottom: 52px;
 }
 
@@ -484,7 +513,6 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 
 @media (min-width: 940px) {
   .work-row {
@@ -503,6 +531,7 @@ section {
   text-decoration: none;
   background: none;
   border: 0;
+  border-radius: var(--radius);
   cursor: pointer;
 }
 
@@ -511,9 +540,18 @@ section {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border: 1px solid var(--rule);
   border-radius: var(--radius);
-  background-color: #eee;
+  background-color: var(--paper-soft);
+}
+
+/* Drawn over the image: defines pale screenshots, vanishes on dark ones. */
+.work-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .work-thumb img {
@@ -523,6 +561,11 @@ section {
   height: 100%;
   object-fit: cover;
   transition: transform 0.4s ease;
+}
+
+/* Wide screenshots whose text starts at the left edge. */
+.work-thumb.is-crop-left img {
+  object-position: left;
 }
 
 .work-card:hover .work-thumb img,
@@ -559,7 +602,7 @@ section {
 }
 
 .work-meta {
-  padding: 14px 2px 0;
+  padding: 14px 0 0;
 }
 
 .work-title {
@@ -666,19 +709,21 @@ section {
   border-radius: 5px;
 }
 
-@media (min-width: 900px) {
+/* Same three columns as the work grid below: text in one, demo across two. */
+@media (min-width: 940px) {
   .featured {
-    flex-direction: row;
-    align-items: center;
-    gap: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--gap);
   }
 
   .featured-text {
-    flex: 0 0 35%;
+    padding-right: 0.5rem;
   }
 
   .featured-visual {
-    flex: 1;
+    grid-column: 2 / 4;
     width: auto;
   }
 }
@@ -857,7 +902,7 @@ section {
 
 .demo-caption {
   margin: 14px 0 0;
-  font-size: 0.84375rem;
+  font-size: 0.875rem;
   line-height: 1.6;
   color: var(--text-faint);
 }
@@ -880,6 +925,7 @@ section {
   color: var(--primary);
   text-decoration: none;
   border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
 }
 
 .links a:hover {
@@ -911,6 +957,7 @@ section {
   max-height: calc(100vh - 48px);
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   border: 0;
   border-radius: var(--radius-lg);
   background-color: var(--paper-soft);
@@ -919,6 +966,27 @@ section {
 
 .project-dialog::backdrop {
   background-color: rgba(16, 24, 40, 0.6);
+}
+
+.project-dialog[open] {
+  animation: dialog-in 0.2s ease-out;
+}
+
+.project-dialog[open]::backdrop {
+  animation: fade-in 0.2s ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .dialog-inner {
@@ -947,6 +1015,7 @@ section {
 }
 
 .dialog-visual img {
+  display: block;
   width: 100%;
   border-radius: var(--radius);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
@@ -958,10 +1027,14 @@ section {
   font-weight: 700;
 }
 
-.dialog-text > p {
+.dialog-text > p:not([class]) {
   font-size: var(--step-0);
   line-height: 1.7;
   color: var(--text-soft);
+}
+
+.dialog-text > :last-child {
+  margin-bottom: 0;
 }
 
 .dialog-close {
@@ -978,6 +1051,8 @@ section {
   background-color: var(--ink);
   border: 0;
   border-radius: 50%;
+  /* Separates the button from the screenshot it overlaps on phones. */
+  box-shadow: 0 0 0 3px var(--paper-soft);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -988,14 +1063,18 @@ section {
 
 /* ---------------------------------------------------------------- contact */
 
-.contact-section {
-  background-color: var(--paper-soft);
-}
-
 .contact-inner {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
+}
+
+.contact-inner .section-head {
+  margin-bottom: 0;
+}
+
+.contact-form {
+  max-width: 520px;
 }
 
 @media (min-width: 880px) {
@@ -1005,14 +1084,12 @@ section {
     align-items: start;
   }
 
-  .contact-inner .section-head {
-    margin-bottom: 0;
+  /* Lets the fields reach the page's right edge. */
+  .contact-form {
+    max-width: none;
   }
 }
 
-.contact-form {
-  max-width: 520px;
-}
 
 .contact-form label {
   display: block;
@@ -1039,6 +1116,7 @@ section {
 }
 
 .field textarea {
+  display: block;
   min-height: 120px;
   resize: vertical;
 }
@@ -1062,7 +1140,7 @@ section {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 15px 30px;
+  padding: 16px 30px;
   font-size: 0.9375rem;
   font-weight: 600;
   color: #fff;
@@ -1091,6 +1169,7 @@ section {
   align-items: center;
   gap: 26px;
   padding-bottom: 34px;
+  text-align: center;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
@@ -1145,6 +1224,10 @@ section {
     justify-content: space-between;
     text-align: left;
   }
+
+  .footer-bottom {
+    justify-content: flex-start;
+  }
 }
 
 /* ------------------------------------------------------------ page layout */
@@ -1155,7 +1238,7 @@ section {
 }
 
 .page-content h1 {
-  font-size: var(--step-4);
+  font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
 }
 
 .page-content p {
@@ -1170,7 +1253,7 @@ section {
 }
 
 .resume-header {
-  padding-bottom: 2.5rem;
+  padding-bottom: 3rem;
   border-bottom: 1px solid var(--rule-strong);
 }
 
@@ -1200,7 +1283,13 @@ section {
 }
 
 .resume-section {
-  padding: 2.5rem 0 0;
+  padding: 3rem 0 0;
+}
+
+.resume-section > :last-child,
+.resume-role:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .resume-section > h2,
@@ -1249,13 +1338,17 @@ section {
   padding-left: 1.2rem;
 }
 
+.resume-role li {
+  text-wrap: pretty;
+}
+
 .resume-role li + li {
   margin-top: 0.65rem;
 }
 
 .resume-projects {
   display: grid;
-  gap: 1rem;
+  gap: 1rem var(--gap);
 }
 
 .resume-projects > div {
@@ -1277,14 +1370,15 @@ section {
 
 .resume-details {
   display: grid;
-  gap: 2rem;
+  gap: 2rem var(--gap);
 }
 
 .resume-details h2 {
   margin-bottom: 0.6rem;
 }
 
-.resume-back {
+.page-content .resume-back {
+  max-width: none;
   margin: 3rem 0 0;
   padding-top: 1.5rem;
   border-top: 1px solid var(--rule-strong);
@@ -1296,7 +1390,7 @@ section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1.5rem;
-    align-items: start;
+    align-items: baseline;
   }
 
   .resume-date {

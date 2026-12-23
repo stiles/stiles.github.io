@@ -82,7 +82,7 @@
       <button type="button" class="work-card" data-dialog="{{ slug }}">
       {% endif %}
         {% if project.img %}
-        <div class="work-thumb">
+        <div class="work-thumb{% if project.crop %} is-crop-{{ project.crop }}{% endif %}">
           {% include picture.html img=project.img alt=project.alt w=project.w h=project.h lazy=true %}
           <div class="work-overlay">
             <span>View project {% include icon.html name="arrow-right" size=14 %}</span>
