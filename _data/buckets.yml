@@ -1,11 +1,11 @@
 - key: cnn
   title: At CNN
 
+- key: los-angeles
+  title: Los Angeles
+
 - key: other-people-use
   title: Open-source tools
 
-- key: runs-itself
-  title: Trackers and archives
-
-- key: click-on
-  title: Interactive maps and graphics
+- key: data-archives
+  title: Data and archives

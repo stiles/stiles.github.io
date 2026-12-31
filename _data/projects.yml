@@ -90,6 +90,94 @@
   domain: Newsroom tools
   built: [Python, GitHub Actions, AWS S3, Slack]
 
+# ------------------------------------------------------------- Los Angeles
+- title: hues.la
+  bucket: los-angeles
+  blurb: >-
+    Los Angeles in 75 colors, from June Gloom to 405 Brake Lights. Copy the hex
+    codes, download the CSS or print a poster.
+  img: hues-la
+  w: 1200
+  h: 800
+  alt: The hues.la homepage, with a pixel-art sunset above rows of named color swatches such as June Gloom and Taco Truck
+  url: https://hues.la/
+  repo: https://github.com/stiles/hues.la
+  does: [Design, Reference]
+  domain: Color
+  built: [Python, CSS, JavaScript]
+
+- title: Whats My LA
+  bucket: los-angeles
+  blurb: >-
+    Enter an address to find your Los Angeles neighborhood, council district,
+    school zone and other local boundaries.
+  img: whatsmyla
+  w: 900
+  h: 600
+  alt: The What's My LA home page, with an address search field
+  url: https://www.whatsmyla.com
+  repo: https://github.com/stiles/whats-my-la
+  does: [Mapping]
+  domain: Geography
+  built: [Svelte, Mapbox GL]
+
+- title: Feels Like LA
+  bucket: los-angeles
+  blurb: >-
+    Hourly “feels like” temperatures for every Los Angeles neighborhood.
+  img: feelslike.la
+  w: 1024
+  h: 576
+  alt: The Feels Like LA site, with a 105-degree reading for Del Rey beside a heat map of the Los Angeles area
+  url: https://feelslike.la/
+  does: [Data viz]
+  domain: Weather
+  built: [Python, TypeScript, Mapbox GL]
+
+- title: Jacaranda Map
+  bucket: los-angeles
+  blurb: >-
+    Find jacarandas among 1.6 million street trees I mapped using records from
+    more than 40 cities in the Los Angeles area.
+  img: jacarandamap
+  w: 1280
+  h: 734
+  crop: left
+  alt: Map of central Los Angeles with purple dots marking jacaranda trees, beside a list of places and tree counts
+  url: https://jacarandamap.com
+  repo: https://github.com/stiles/la-trees
+  does: [Mapping]
+  domain: Trees
+  built: [Mapbox GL, Python]
+
+- title: LA Speed Cameras
+  bucket: los-angeles
+  blurb: >-
+    Find the 246 speed cameras in Los Angeles by neighborhood, street or
+    commute.
+  img: laspeedcameras
+  crop: left
+  w: 1024
+  h: 630
+  alt: LA Speed Cameras site showing a map of camera locations across Los Angeles
+  url: https://laspeedcameras.com/
+  does: [Mapping, Reference]
+  domain: Traffic
+
+- title: LAPD choppers
+  bucket: los-angeles
+  blurb: >-
+    Maps how often LAPD helicopters fly over each neighborhood, police division
+    and reporting district.
+  img: lapd-choppers
+  w: 900
+  h: 600
+  alt: Satellite map of Los Angeles with an orange line tracing a helicopter's path from downtown to the coast and over the San Fernando Valley
+  repo: https://github.com/stiles/lapd-choppers
+  does: [Mapping, Analysis]
+  domain: Aviation
+  built: [Python, GeoPandas]
+
 # ------------------------------------------------- things other people use
 - title: ezesri
   bucket: other-people-use
@@ -243,9 +331,9 @@
   does: [Reference, Analysis]
   built: [Python, Jupyter, pandas]
 
-# ------------------------------------------------ things that run themselves
+# -------------------------------------------------------- data and archives
 - title: DodgersData.bot
-  bucket: runs-itself
+  bucket: data-archives
   blurb: >-
     Every morning, this dashboard compares the Dodgers’ record, game by game,
     with every season since 1958.
@@ -260,7 +348,7 @@
   built: [Python, pandas, D3]
 
 - title: Trump Truth Social archive
-  bucket: runs-itself
+  bucket: data-archives
   blurb: >-
     An archive of President Trump’s Truth Social posts that updates as he
     publishes.
@@ -274,22 +362,8 @@
   domain: Politics
   built: [Python]
 
-- title: LAPD choppers
-  bucket: runs-itself
-  blurb: >-
-    Maps how often LAPD helicopters fly over each neighborhood, police division
-    and reporting district.
-  img: lapd-choppers
-  w: 900
-  h: 600
-  alt: Satellite map of Los Angeles with an orange line tracing a helicopter's path from downtown to the coast and over the San Fernando Valley
-  repo: https://github.com/stiles/lapd-choppers
-  does: [Mapping, Analysis]
-  domain: Los Angeles
-  built: [Python, GeoPandas]
-
 - title: North Korea trackers
-  bucket: runs-itself
+  bucket: data-archives
   blurb: >-
     One tracker records North Korean missile launches and nuclear tests. The
     other collects headlines from state media.
@@ -304,7 +378,7 @@
   built: [Python]
 
 - title: chartfeed
-  bucket: runs-itself
+  bucket: data-archives
   blurb: >-
     Builds a gallery of Datawrapper charts and updates it daily with GitHub
     Actions.
@@ -317,7 +391,7 @@
   built: [Svelte, GitHub Actions]
 
 - title: survivoR2py
-  bucket: runs-itself
+  bucket: data-archives
   blurb: >-
     Converts Survivor data from R to CSV and JSON every day, including
     castaways, challenges and votes.
@@ -330,23 +404,8 @@
   domain: Television
   built: [Python, GitHub Actions]
 
-# ------------------------------------------------------- things to click on
-# - title: Their Names Fit
-#   bucket: click-on
-#   blurb: >-
-#     A reported register of 695 aptronyms: people whose names suit their work
-#     unusually well, from sprinter Usain Bolt to golfer Tiger Woods and vodka
-#     maker Bert Beveridge.
-#   img: their-names-fit
-#   w: 1024
-#   h: 576
-#   alt: Their names fit register showing people whose names match their work
-#   url: https://www.theirnames.fit/
-#   does: [Reference]
-#   domain: Names
-
 - title: Onion History
-  bucket: click-on
+  bucket: data-archives
   blurb: >-
     More than 35,000 headlines from The Onion, including “Supreme Court Votes
     5-4 To Take Child Bride.”
@@ -358,37 +417,8 @@
   does: [Reference, Data extraction]
   domain: Satire
 
-- title: Feels Like LA
-  bucket: click-on
-  blurb: >-
-    Hourly “feels like” temperatures for every Los Angeles neighborhood.
-  img: feelslike.la
-  w: 1024
-  h: 576
-  alt: The Feels Like LA site, with a 105-degree reading for Del Rey beside a heat map of the Los Angeles area
-  url: https://feelslike.la/
-  does: [Data viz, Weather]
-  domain: Los Angeles
-  built: [Python, TypeScript, Mapbox GL]
-
-- title: Jacaranda Map
-  bucket: click-on
-  blurb: >-
-    Find jacarandas among 1.6 million street trees I mapped using records from
-    more than 40 cities in the Los Angeles area.
-  img: jacarandamap
-  w: 1280
-  h: 734
-  crop: left
-  alt: Map of central Los Angeles with purple dots marking jacaranda trees, beside a list of places and tree counts
-  url: https://jacarandamap.com
-  repo: https://github.com/stiles/la-trees
-  does: [Mapping]
-  domain: Los Angeles
-  built: [Mapbox GL, Python]
-
 - title: Birthday Rank
-  bucket: click-on
+  bucket: data-archives
   blurb: >-
     See how common your birthday is in the U.S. September dates rank near the
     top. Christmas and New Year’s Day rank near the bottom.
@@ -402,31 +432,16 @@
   domain: Demographics
   built: [Svelte, D3]
 
-- title: LA Speed Cameras
-  bucket: click-on
-  blurb: >-
-    Find the 246 speed cameras in Los Angeles by neighborhood, street or
-    commute.
-  img: laspeedcameras
-  crop: left
-  w: 1024
-  h: 630
-  alt: LA Speed Cameras site showing a map of camera locations across Los Angeles
-  url: https://laspeedcameras.com/
-  does: [Mapping, Reference]
-  domain: Los Angeles
-
-- title: Whats My LA
-  bucket: click-on
-  blurb: >-
-    Enter an address to find your Los Angeles neighborhood, council district,
-    school zone and other local boundaries.
-  img: whatsmyla
-  w: 900
-  h: 600
-  alt: The What's My LA home page, with an address search field
-  url: https://www.whatsmyla.com
-  repo: https://github.com/stiles/whats-my-la
-  does: [Mapping]
-  domain: Los Angeles
-  built: [Svelte, Mapbox GL]
+# - title: Their Names Fit
+#   bucket: data-archives
+#   blurb: >-
+#     A reported register of 695 aptronyms: people whose names suit their work
+#     unusually well, from sprinter Usain Bolt to golfer Tiger Woods and vodka
+#     maker Bert Beveridge.
+#   img: their-names-fit
+#   w: 1024
+#   h: 576
+#   alt: Their names fit register showing people whose names match their work
+#   url: https://www.theirnames.fit/
+#   does: [Reference]
+#   domain: Names
