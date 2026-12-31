@@ -377,9 +377,10 @@
     Find jacarandas among 1.6 million street trees I mapped using records from
     more than 40 cities in the Los Angeles area.
   img: jacarandamap
-  w: 900
-  h: 600
-  alt: Map of central Los Angeles with purple dots marking jacaranda trees
+  w: 1280
+  h: 734
+  crop: left
+  alt: Map of central Los Angeles with purple dots marking jacaranda trees, beside a list of places and tree counts
   url: https://jacarandamap.com
   repo: https://github.com/stiles/la-trees
   does: [Mapping]
